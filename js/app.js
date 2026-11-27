@@ -12,15 +12,6 @@ const LEGACY_KEYS = ['ielts7_clean_v4_state', 'ielts7_vocab_grammar_v3', 'vocab_
 const SRS_INTERVALS = [1, 3, 7, 14, 30];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// ۱۲ واژه کامل درس ۱ به‌عنوان هسته پیش‌فرض
-
-
-// ۱۰ ساختار کلیدی گرامر آیلتس ۷+ با تست سریع تعاملی
-
-
-// بانک استاندارد سوالات آیلتس آکادمیک (لغت و گرامر)
-
-
 // حافظه امن با fallback
 const memStore = {};
 const SafeStorage = {
@@ -1173,8 +1164,21 @@ function selectAccount(user) {
   if (guest) {
     state = mergeStates(state, guest);
     saveStateLocal(false);
+    if (SafeStorage.get(key) !== JSON.stringify(state)) {
+      toast('حافظهٔ دستگاه پر است. از داده‌ها بکاپ بگیرید.', 'warning');
+      return;
+    }
     for (const old of [...LEGACY_KEYS, GUEST_KEY]) SafeStorage.remove(old);
   }
+  selectedDeck = selectedLesson = 'ALL';
+  $('quickSearchInput').value = '';
+  $('quickSearchResults').replaceChildren();
+  $('scoreHistoryList').replaceChildren();
+  $('resReviewList').replaceChildren();
+  $('testActive').classList.add('hidden');
+  $('testResult').classList.add('hidden');
+  $('testLauncher').classList.remove('hidden');
+  $('masteredDrawerList').replaceChildren();
   applySettingsUI(); rebuildQueue(); renderAll();
 }
 function acceptRemote(incoming) {
