@@ -1,6 +1,6 @@
 # my En
 
-GitHub Pages serves the root of main under /ielts-504/. There is no build step.
+GitHub Pages serves the root of main under /my-en/. There is no build step.
 Serve the repository over localhost for development. ES modules, fetch and the
 service worker require an HTTP origin. Open the live app again to load a release.
 

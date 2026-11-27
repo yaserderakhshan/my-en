@@ -1,4 +1,4 @@
-const cacheName = 'my-en-shell-v1';
+const cacheName = 'my-en-shell-v2';
 const assets = ['./', './index.html', './styles.css', './manifest.json', './js/app.js',
   './js/sync.js', './js/firebase-config.js', './data/words.json', './data/grammar.json',
   './icons/favicon.svg','./icons/apple.png','./icons/192.png','./icons/512.png'];
