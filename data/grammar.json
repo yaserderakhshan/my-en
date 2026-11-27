@@ -400,5 +400,187 @@
       "ans": 1,
       "exp": "برای حفظ ساختار موازی با listen و delegate، شکل ساده فعل (set) صحیح است."
     }
+  ],
+  "studyModules": [
+    {
+      "id": "concession",
+      "title": "جملات تضاد (Although / Whereas)",
+      "formula": "Although + S + V, S + V",
+      "band6": "Cities are polluted, but people still live there.",
+      "band7": "Although major cities suffer from severe pollution, they continue to attract skilled workers.",
+      "why": "استفاده از ساختارهای پیچیده تضاد به‌جای but ساده، معیار Grammatical Range را مستقیم به ۷+ می‌رساند.",
+      "wrong": "Although it was raining, but we went out.",
+      "right": "Although it was raining, we went out.",
+      "q": "___ renewable energy requires high initial investment, it reduces long-term costs.",
+      "options": [
+        "Although",
+        "Despite",
+        "However",
+        "Because"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "non-defining",
+      "title": "جملات وصفی غیرمحدودکننده (Which ارجاعی)",
+      "formula": "Main clause, which + V (ارجاع به کل جمله)",
+      "band6": "Traffic is rising. This causes air pollution.",
+      "band7": "Private car usage is rising rapidly, which exacerbates urban air pollution.",
+      "why": "متصل کردن دو جمله ساده با «, which» متن را آکادمیک و منسجم می‌کند.",
+      "wrong": "Public transit is underfunded, that leads to congestion.",
+      "right": "Public transit is underfunded, which leads to congestion.",
+      "q": "Housing prices have soared recently, ___ has forced young families to relocate.",
+      "options": [
+        "that",
+        "which",
+        "what",
+        "where"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "participle",
+      "title": "جمله‌واره‌های وصفی (Participle Clauses)",
+      "formula": "Faced with / Having + P.P., S + V",
+      "band6": "Because they face budget cuts, schools reduced staff.",
+      "band7": "Faced with severe budget cuts, public schools were forced to reduce staffing.",
+      "why": "شروع جمله با Participle Clause یکی از نشانه‌های واضح رایتینگ Band 7.5+ است.",
+      "wrong": "Walking in the park, the trees looked green.",
+      "right": "Walking in the park, I noticed the green trees.",
+      "q": "___ with an acute housing shortage, the city approved new zoning laws.",
+      "options": [
+        "Facing",
+        "Faced",
+        "Face",
+        "To face"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "inversion",
+      "title": "وارونگی برای تأکید (Not only... but also)",
+      "formula": "Not only + aux + S + V, but ... also ...",
+      "band6": "Exercise improves health and it reduces stress.",
+      "band7": "Not only does regular exercise improve physical health, but it also lowers anxiety.",
+      "why": "یک وارونگی دقیق در کل مقاله Task 2 تنوع گرامری شما را تثبیت می‌کند.",
+      "wrong": "Not only it saves money, but also time.",
+      "right": "Not only does it save money, but it also saves time.",
+      "q": "Not only ___ carbon emissions, but public transit also eases congestion.",
+      "options": [
+        "it cuts",
+        "does it cut",
+        "cuts it",
+        "is it cut"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "hedging",
+      "title": "تعدیل آکادمیک (Hedging)",
+      "formula": "tend to / is likely to / may well",
+      "band6": "Social media destroys teenage mental health.",
+      "band7": "Excessive social media use is likely to impair teenage mental well-being.",
+      "why": "در آیلتس آکادمیک، ادعاهای مطلق نمره را پایین می‌آورند؛ Hedging لحن علمی می‌سازد.",
+      "wrong": "All students will fail without tutors.",
+      "right": "Students may struggle without adequate guidance.",
+      "q": "Unregulated tourism ___ accelerate the erosion of historic sites.",
+      "options": [
+        "tends to",
+        "always",
+        "must",
+        "completely"
+      ],
+      "ans": 0
+    },
+    {
+      "id": "passive-report",
+      "title": "مجهول گزارشی (It is widely argued that)",
+      "formula": "It is widely argued / believed that + clause",
+      "band6": "Many people say education is important.",
+      "band7": "It is widely argued that early education shapes lifelong cognitive outcomes.",
+      "why": "برای بیان دیدگاه‌های عمومی در مقدمه و پاراگراف‌های بدنه بسیار حرفه‌ای است.",
+      "wrong": "It is argue that taxes should rise.",
+      "right": "It is widely argued that taxes should rise.",
+      "q": "It is ___ recognized that preventive healthcare lowers national expenses.",
+      "options": [
+        "wide",
+        "widely",
+        "widen",
+        "width"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "cleft",
+      "title": "جملات تأکیدی (What matters most is...)",
+      "formula": "What + S + V + is + noun/clause",
+      "band6": "Governments must focus on funding.",
+      "band7": "What governments must prioritize is sustainable public funding.",
+      "why": "تاکید دقیق روی ایده اصلی در جملات کلیدی پاراگراف (Topic Sentences).",
+      "wrong": "What is needed are more parks.",
+      "right": "What is needed is greater investment in parks.",
+      "q": "___ matters most in education reform is teacher training.",
+      "options": [
+        "That",
+        "Which",
+        "What",
+        "How"
+      ],
+      "ans": 2
+    },
+    {
+      "id": "conditional2",
+      "title": "شرطی نوع دوم برای پیشنهاد سیاست",
+      "formula": "If + Past Simple, S + would/could + V",
+      "band6": "If governments ban cars, air will be clean.",
+      "band7": "If municipalities invested in metro networks, urban pollution would decline sharply.",
+      "why": "برای تحلیل سناریوهای فرضی در Task 2 بسیار طبیعی‌تر از شرطی نوع ۱ است.",
+      "wrong": "If I would have more funding, I built a lab.",
+      "right": "If I had more funding, I would build a lab.",
+      "q": "If corporations ___ held accountable, industrial waste would drop.",
+      "options": [
+        "are",
+        "were",
+        "will be",
+        "have been"
+      ],
+      "ans": 1
+    },
+    {
+      "id": "nominalization",
+      "title": "اسمی‌سازی (Nominalization)",
+      "formula": "تبدیل فعل/صفت به گروه اسمی آکادمیک",
+      "band6": "Cities are growing fast and this creates problems.",
+      "band7": "Rapid urbanization creates acute infrastructure challenges.",
+      "why": "تراکم معنایی و رسمیت متن آکادمیک را به‌طور محسوسی بالا می‌برد.",
+      "wrong": "The grow of technology is fast.",
+      "right": "The rapid growth of technology is undeniable.",
+      "q": "The ___ of remote work has reshaped urban real estate.",
+      "options": [
+        "adopt",
+        "adopted",
+        "adoption",
+        "adopting"
+      ],
+      "ans": 2
+    },
+    {
+      "id": "despite",
+      "title": "تفاوت Despite و Although",
+      "formula": "Despite / In spite of + Noun / V-ing",
+      "band6": "Despite it was expensive, they bought it.",
+      "band7": "Despite the prohibitive cost, the city launched the transit project.",
+      "why": "خطای استفاده از جمله کامل بعد از Despite یکی از رایج‌ترین موانع نمره ۷ است.",
+      "wrong": "Despite he worked hard, he failed.",
+      "right": "Despite working hard, he failed.",
+      "q": "___ the acute shortage of funds, the clinic remained open.",
+      "options": [
+        "Although",
+        "Despite",
+        "Even though",
+        "Whereas"
+      ],
+      "ans": 1
+    }
   ]
 }

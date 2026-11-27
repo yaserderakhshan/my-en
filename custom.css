@@ -11,7 +11,7 @@ body {
 .card-inner {
   display: grid;
   width: 100%;
-  min-height: 330px;
+  min-height: 320px;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
 }
@@ -22,6 +22,8 @@ body {
   -webkit-backface-visibility: hidden;
 }
 .card-back { transform: rotateY(180deg); }
-.safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 ::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}

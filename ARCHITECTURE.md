@@ -26,7 +26,7 @@ deduplicate history. Settings use a modification time.
 
 Guest data uses the original localStorage key and imports older keys. On login,
 guest progress moves into the UID-specific cache. Logout returns to the guest
-cache. Study actions save locally immediately. After 1.5 seconds of inactivity,
+cache. Study actions save locally immediately. After 650 ms of inactivity,
 a Firestore transaction reads the latest document and merges before writing.
 A document listener receives other devices' changes. Offline edits wait in the
 local cache until reconnection or next login on that device.
@@ -67,3 +67,5 @@ npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss -i custom.css -o styl
 
 Release versions appear in the header, asset URLs, service-worker cache, Git
 tags, and CHANGELOG.md.
+
+For 2.1 and later, shared decks load from data/words.json. Append entries with a deck name and a positive lesson number. Keep English headwords unique across the shared catalog because progress is keyed by normalized headword. The deck selector counts and sorts the merged catalog automatically. New releases must update the app and CSS URLs and matching precache entries together.

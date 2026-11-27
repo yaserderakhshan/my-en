@@ -11981,5 +11981,280 @@
     "wordFamily": "—",
     "example": "Expanding secure **postal ballots** makes democratic elections significantly more accessible for elderly and rural voters.",
     "exampleFa": "گسترش رأی‌گیری پستی ایمن، انتخابات دموکراتیک را برای رأی‌دهندگان سالمند و روستایی به‌طور چشمگیری دسترس‌پذیرتر می‌کند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Abate",
+    "pos": "v.",
+    "persian": "فروکش کردن، کاهش یافتن، آرام شدن (شدت مشکل یا پدیده)",
+    "pattern": "abate gradually | show no sign of abating",
+    "collocations": [
+      "storm abates (توفان فروکش می‌کند)",
+      "pressure abates (فشار کم می‌شود)",
+      "show no sign of abating (نشانه‌ای از کاهش نداشتن)",
+      "unabated growth (رشد بی‌وقفه)"
+    ],
+    "synonyms": [
+      "subside",
+      "diminish",
+      "decline",
+      "ease off"
+    ],
+    "wordFamily": "abatement (n.), unabated (adj.)",
+    "example": "Public concern over rising housing costs shows no sign of **abating** despite recent government subsidies.",
+    "exampleFa": "نگرانی عمومی درباره افزایش هزینه‌های مسکن با وجود یارانه‌های اخیر دولت هیچ نشانه‌ای از فروکش کردن ندارد."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Accelerate",
+    "pos": "v.",
+    "persian": "شتاب بخشیدن، تسریع کردن، سرعت گرفتن",
+    "pattern": "accelerate sth | accelerate rapidly/dramatically",
+    "collocations": [
+      "accelerate economic growth (شتاب بخشیدن به رشد اقتصادی)",
+      "accelerate the pace of change (تسریع روند تغییر)",
+      "accelerate climate change (تشدید/تسریع تغییرات اقلیمی)",
+      "rapidly accelerating (به‌سرعت شتاب‌گیرنده)"
+    ],
+    "synonyms": [
+      "speed up",
+      "hasten",
+      "expedite",
+      "boost"
+    ],
+    "wordFamily": "acceleration (n.), accelerator (n.)",
+    "example": "Remote work technologies have dramatically **accelerated** the shift toward flexible employment models.",
+    "exampleFa": "فناوری‌های دورکاری گذار به سمت مدل‌های اشتغال منعطف را به شکل چشمگیری تسریع کرده‌اند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Accumulate",
+    "pos": "v.",
+    "persian": "انباشتن، جمع شدن، روی هم انباشته شدن",
+    "pattern": "accumulate sth | accumulate over time",
+    "collocations": [
+      "accumulate wealth (انباشت ثروت)",
+      "accumulate debt (انباشته شدن بدهی)",
+      "accumulate evidence (جمع‌آوری تدریجی شواهد)",
+      "accumulate experience (کسب تدریجی تجربه)"
+    ],
+    "synonyms": [
+      "amass",
+      "gather",
+      "build up",
+      "pile up"
+    ],
+    "wordFamily": "accumulation (n.), cumulative (adj.)",
+    "example": "Over the past decade, scientists have **accumulated** compelling evidence linking air pollution to cognitive decline.",
+    "exampleFa": "طی دهه گذشته، دانشمندان شواهد قانع‌کننده‌ای را انباشته کرده‌اند که آلودگی هوا را به افت شناختی پیوند می‌دهد."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Abrupt",
+    "pos": "adj.",
+    "persian": "ناگهانی، غیرمنتظره، تند و بی‌مقدمه",
+    "pattern": "come to an abrupt end/halt | abrupt change in sth",
+    "collocations": [
+      "abrupt end (پایان ناگهانی)",
+      "abrupt change (تغییر ناگهانی)",
+      "abrupt transition (گذار ناگهانی)",
+      "abrupt manner (رفتار تند و بی‌مقدمه)"
+    ],
+    "synonyms": [
+      "sudden",
+      "unexpected",
+      "hasty",
+      "curt"
+    ],
+    "wordFamily": "abruptly (adv.), abruptness (n.)",
+    "example": "An **abrupt** withdrawal of public funding could force several community clinics to close overnight.",
+    "exampleFa": "قطع ناگهانی بودجه دولتی می‌تواند چندین کلینیک محلی را یک‌شبه مجبور به تعطیلی کند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Acute",
+    "pos": "adj.",
+    "persian": "حاد، شدید، بحرانی، تیز و دقیق",
+    "pattern": "acute shortage of sth | acute problem/crisis",
+    "collocations": [
+      "acute shortage (کمبود حاد)",
+      "acute crisis (بحران شدید)",
+      "acute awareness (آگاهی دقیق و عمیق)",
+      "acute pain (درد شدید)"
+    ],
+    "synonyms": [
+      "severe",
+      "critical",
+      "intense",
+      "sharp"
+    ],
+    "wordFamily": "acutely (adv.)",
+    "example": "Many rapidly expanding cities are facing an **acute** shortage of affordable public housing.",
+    "exampleFa": "بسیاری از شهرهای در حال گسترش سریع با کمبود حاد مسکن عمومی مقرون‌به‌صرفه روبه‌رو هستند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Abysmal",
+    "pos": "adj.",
+    "persian": "افتضاح، بسیار بد، فاجعه‌بار",
+    "pattern": "abysmal conditions/performance/record",
+    "collocations": [
+      "abysmal failure (شکست فاجعه‌بار)",
+      "abysmal conditions (شرایط افتضاح)",
+      "abysmal performance (عملکرد بسیار ضعیف)",
+      "abysmal standard (استاندارد بسیار پایین)"
+    ],
+    "synonyms": [
+      "appalling",
+      "dreadful",
+      "dismal",
+      "terrible"
+    ],
+    "wordFamily": "abysmally (adv.)",
+    "example": "The report highlighted the **abysmal** working conditions endured by temporary factory laborers.",
+    "exampleFa": "گزارش شرایط کاری فاجعه‌باری را که کارگران موقت کارخانه تحمل می‌کنند برجسته کرد."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Abject",
+    "pos": "adj.",
+    "persian": "شدید و فلاکت‌بار، حقیرانه، مطلق (در شرایط منفی)",
+    "pattern": "live in abject poverty | abject failure",
+    "collocations": [
+      "abject poverty (فقر مطلق و فلاکت‌بار)",
+      "abject misery (بدبختی شدید)",
+      "abject failure (شکست کامل)",
+      "abject apology (عذرخواهی خاضعانه/ذلیلانه)"
+    ],
+    "synonyms": [
+      "utter",
+      "extreme",
+      "wretched",
+      "miserable"
+    ],
+    "wordFamily": "abjectly (adv.)",
+    "example": "Targeted education grants are among the most effective tools for lifting families out of **abject** poverty.",
+    "exampleFa": "کمک‌هزینه‌های هدفمند آموزشی از مؤثرترین ابزارها برای بیرون کشیدن خانواده‌ها از فقر مطلق هستند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Accentuate",
+    "pos": "v.",
+    "persian": "برجسته کردن، پررنگ کردن، تشدید کردن",
+    "pattern": "accentuate a problem/difference/gap",
+    "collocations": [
+      "accentuate the gap (تشدید شکاف)",
+      "accentuate inequalities (برجسته/تشدید کردن نابرابری‌ها)",
+      "accentuate the positive (برجسته کردن نکات مثبت)",
+      "accentuate differences (پررنگ کردن تفاوت‌ها)"
+    ],
+    "synonyms": [
+      "highlight",
+      "emphasize",
+      "underscore",
+      "intensify"
+    ],
+    "wordFamily": "accentuation (n.)",
+    "example": "Unequal access to high-speed internet tends to **accentuate** existing educational disparities between urban and rural students.",
+    "exampleFa": "دسترسی نابرابر به اینترنت پرسرعت معمولاً شکاف‌های آموزشی موجود میان دانش‌آموزان شهری و روستایی را تشدید می‌کند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Accountable",
+    "pos": "adj.",
+    "persian": "پاسخگو، مسئول (در برابر قانون یا افکار عمومی)",
+    "pattern": "hold sb accountable for sth | be accountable to sb",
+    "collocations": [
+      "hold accountable (پاسخگو نگه داشتن)",
+      "publicly accountable (پاسخگو در برابر عموم)",
+      "financially accountable (پاسخگو از نظر مالی)",
+      "democratic accountability (پاسخگویی دموکراتیک)"
+    ],
+    "synonyms": [
+      "responsible",
+      "answerable",
+      "liable"
+    ],
+    "wordFamily": "accountability (n.)",
+    "example": "Strict environmental laws are needed to **hold** major corporations **accountable for** industrial pollution.",
+    "exampleFa": "قوانین سخت‌گیرانه زیست‌محیطی لازم است تا شرکت‌های بزرگ را در برابر آلودگی صنعتی پاسخگو نگه دارد."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Accessible",
+    "pos": "adj.",
+    "persian": "دسترس‌پذیر، قابل دسترس، قابل فهم",
+    "pattern": "accessible to sb | easily accessible",
+    "collocations": [
+      "easily accessible (به‌راحتی قابل دسترس)",
+      "widely accessible (به‌طور گسترده دسترس‌پذیر)",
+      "wheelchair accessible (مناسب‌سازی‌شده برای ویلچر)",
+      "accessible healthcare (خدمات درمانی دسترس‌پذیر)"
+    ],
+    "synonyms": [
+      "reachable",
+      "available",
+      "attainable",
+      "approachable"
+    ],
+    "wordFamily": "accessibility (n.), inaccessible (adj.), access (n./v.)",
+    "example": "Online university courses have made higher education far more **accessible to** working adults.",
+    "exampleFa": "دوره‌های آنلاین دانشگاهی، آموزش عالی را برای بزرگسالان شاغل بسیار دسترس‌پذیرتر کرده‌اند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Adept",
+    "pos": "adj.",
+    "persian": "ماهر، چیره‌دست، زبردست",
+    "pattern": "adept at sth / adept at doing sth",
+    "collocations": [
+      "highly adept (بسیار ماهر)",
+      "adept at problem-solving (ماهر در حل مسئله)",
+      "adept at handling (چیره‌دست در مدیریت کردن)",
+      "politically adept (زیرک و ماهر در سیاست)"
+    ],
+    "synonyms": [
+      "proficient",
+      "skilled",
+      "accomplished",
+      "expert"
+    ],
+    "wordFamily": "adeptly (adv.), adeptness (n.)",
+    "example": "Modern employers seek graduates who are **adept at** collaborating across diverse digital teams.",
+    "exampleFa": "کارفرمایان امروزی به دنبال فارغ‌التحصیلانی هستند که در همکاری با تیم‌های دیجیتال متنوع مهارت دارند."
+  },
+  {
+    "deck": "TOEFL-IELTS",
+    "lesson": 1,
+    "word": "Adopt",
+    "pos": "v.",
+    "persian": "در پیش گرفتن (روش/سیاست)، پذیرفتن، به فرزندی گرفتن",
+    "pattern": "adopt a policy/approach/measure",
+    "collocations": [
+      "adopt a policy (در پیش گرفتن یک سیاست)",
+      "adopt an approach (اتخاذ یک رویکرد)",
+      "adopt new technology (پذیرش فناوری جدید)",
+      "widely adopted (به‌طور گسترده پذیرفته‌شده)"
+    ],
+    "synonyms": [
+      "embrace",
+      "implement",
+      "take up",
+      "endorse"
+    ],
+    "wordFamily": "adoption (n.), adoptive (adj.)",
+    "example": "Municipalities should **adopt** long-term recycling policies rather than relying on temporary waste solutions.",
+    "exampleFa": "شهرداری‌ها باید به‌جای تکیه بر راه‌حل‌های موقت پسماند، سیاست‌های بلندمدت بازیافت را در پیش بگیرند."
   }
 ]
