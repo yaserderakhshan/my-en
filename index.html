@@ -13,14 +13,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=2.1.0">
+  <link rel="stylesheet" href="./styles.css?v=2.1.1">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/favicon.svg?v=2.0.0">
   <link rel="apple-touch-icon" href="./icons/apple.png?v=2.0.0">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-indigo-500/20">
 
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-16">
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-16">
 
     <!-- هدر مینیمال (در حالت تمرکز مخفی می‌شود) -->
     <header id="mainHeader" class="flex items-center justify-between gap-3 mb-6">
@@ -28,10 +28,10 @@
         <img src="./icons/favicon.svg?v=2.0.0" width="40" height="40" alt="">
         <div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            my En <bdi class="text-xs font-normal">v2.1.0</bdi>
+            my En <bdi class="text-xs font-normal">v2.1.1</bdi>
           </h1>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <span>اتاق زبان شخصی v2.1.0</span>
+            <span>اتاق زبان شخصی v2.1.1</span>
             <span id="cloudStatusBadge" role="status" class="hidden text-emerald-600 dark:text-emerald-400 font-medium">• ☁️ همگام</span>
           </div>
         </div>
@@ -105,7 +105,7 @@
             </p>
           </div>
           <!-- انتخاب دک در ورودی اتاق -->
-          <select id="homeDeckSelect" class="rounded-xl bg-slate-100 dark:bg-slate-800 border-0 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+          <select id="homeDeckSelect" class="min-w-0 max-w-full rounded-xl bg-slate-100 dark:bg-slate-800 border-0 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none"></select>
         </div>
 
         <div class="space-y-3">
@@ -140,13 +140,13 @@
 
       <!-- لینک‌های فرعی خلوت (گرامر و آزمون) -->
       <div class="grid grid-cols-2 gap-3">
-        <button id="openGrammarBtn" type="button" class="text-right rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 p-4 transition shadow-soft dark:shadow-soft-dark">
+        <button id="openGrammarBtn" type="button" class="min-w-0 text-right rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 p-4 transition shadow-soft dark:shadow-soft-dark">
           <div class="text-sm font-extrabold text-slate-900 dark:text-white">گرامر آیلتس ۷+</div>
-          <div id="homeGrammarSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">۰ از ۱۰ ساختار مسلط</div>
+          <div id="homeGrammarSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">در حال خواندن پیشرفت…</div>
         </button>
-        <button id="openTestBtn" type="button" class="text-right rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 p-4 transition shadow-soft dark:shadow-soft-dark">
+        <button id="openTestBtn" type="button" class="min-w-0 text-right rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 p-4 transition shadow-soft dark:shadow-soft-dark">
           <div class="text-sm font-extrabold text-slate-900 dark:text-white">آزمون آیلتس</div>
-          <div id="homeTestSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">هنوز آزمونی ثبت نشده</div>
+          <div id="homeTestSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">در حال خواندن پیشرفت…</div>
         </button>
       </div>
     </section>
@@ -286,7 +286,7 @@
       </div>
 
       <!-- ۳ دکمه امتیازدهی Flashcards Deluxe -->
-      <div id="ratingButtons" class="grid grid-cols-3 gap-2.5 pt-1">
+      <div id="ratingButtons" class="study-actions grid grid-cols-3 gap-2.5 pt-1">
         <button id="btnWrong" type="button" class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 border border-rose-200 dark:border-rose-900/70 text-rose-700 dark:text-rose-300 transition active:scale-[0.98]">
           <span class="font-bold text-sm">بلد نیستم</span>
           <span id="labelWrong" class="text-[11px] opacity-80 mt-0.5">تکرار</span>
@@ -362,11 +362,11 @@
       <div id="testRunningBox" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-soft dark:shadow-soft-dark space-y-4"></div>
     </section>
 
-  </div>
+  </main>
 
   <!-- مودال تنظیمات -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-5">
+    <div class="settings-panel w-full max-w-lg overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تنظیمات اتاق زبان</h3>
         <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
@@ -417,6 +417,6 @@
 
   <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=2.1.0"></script>
+  <script type="module" src="./js/app.js?v=2.1.1"></script>
 </body>
 </html>

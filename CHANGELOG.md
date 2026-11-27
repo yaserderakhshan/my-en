@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 · 2026-11-27
+
+- Reset the document scroll when navigating between rooms and improved access to the bottom controls on small screens.
+
 ## 2.1.0 · 2026-11-27
 
 - Added the Gemini study interface, smart flashcard and quiz mode, and the 12-word TOEFL-IELTS deck.

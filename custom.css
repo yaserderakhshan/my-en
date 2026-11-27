@@ -27,3 +27,24 @@ body {
   background: rgba(148, 163, 184, 0.4);
   border-radius: 9999px;
 }
+
+main {
+  min-width: 0;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.card-face {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.study-actions > button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-panel {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+}

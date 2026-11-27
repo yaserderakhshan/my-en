@@ -225,6 +225,9 @@ function acceptRemote(incoming) {
   persist();
   applyTheme();
   if (!document.getElementById('homeView').classList.contains('hidden')) renderHome();
+  if (!document.getElementById('grammarView').classList.contains('hidden')) renderGrammar();
+  if (!document.getElementById('testView').classList.contains('hidden') &&
+      !document.getElementById('testSetupBox').classList.contains('hidden')) renderTestSetup();
 }
 
 
@@ -269,10 +272,12 @@ function startTimer() {
 function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
 
 function showView(name) {
+  const wasHidden = document.getElementById(name).classList.contains('hidden');
   ['homeView', 'focusView', 'summaryView', 'grammarView', 'testView'].forEach(id => {
     document.getElementById(id).classList.toggle('hidden', id !== name);
   });
   document.getElementById('mainHeader').classList.toggle('hidden', name === 'focusView');
+  if (wasHidden) window.scrollTo(0, 0);
 }
 
 function getDeckWords() {
@@ -876,7 +881,7 @@ if (!cacheKey.startsWith('myEn.user.')) cacheKey = STORAGE_KEY;
 state = loadCache(cacheKey === STORAGE_KEY ? [...LEGACY_KEYS, cacheKey] : [cacheKey]);
 applyTheme();
 renderHome();
-import('./sync.js?v=2.1.0').then(({connect}) => {
+import('./sync.js?v=2.1.1').then(({connect}) => {
   sync = connect({selectAccount, read: () => state, acceptRemote, mergeStates, base: DEFAULT_WORDS});
 }).catch(() => {
   document.getElementById('authStatus').textContent = 'همگام‌سازی ابری در دسترس نیست.';
