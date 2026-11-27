@@ -51,3 +51,19 @@ an old backup, two-device edits, offline reload and account switching before
 release. For new static files, update the service worker asset list. Bump its
 cache version when changing the shell. Future online navigations fetch fresh
 files. An already-open screen picks up UI changes on reload.
+
+## Version 2
+
+The study-room interface uses `studyLogs`, `grammarMastered`, and the SRS fields
+`newStreak` and `intervalHours`. Legacy learning cards become active, and
+legacy mastered cards retain their status. Daily study durations start with
+version 2. Firestore retains the version-1 document envelope.
+
+After changing layout or utility classes, rebuild the committed stylesheet:
+
+```sh
+npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss -i custom.css -o styles.css --minify
+```
+
+Release versions appear in the header, asset URLs, service-worker cache, Git
+tags, and CHANGELOG.md.

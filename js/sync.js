@@ -10,7 +10,7 @@ export function connect({selectAccount, read, acceptRemote, mergeStates, base}) 
   const auth = getAuth(app);
   const db = getFirestore(app);
   const el = id => document.getElementById(id);
-  const status = value => { el('cloudStatus').textContent = value; };
+  const status = value => { el(active ? 'syncIndicator' : 'authStatus').textContent = value; };
   const defaults = mergeStates({}, {words:base});
   const dictionary = new Map(defaults.words.map(word => [word.id, word]));
   let active;
@@ -66,11 +66,11 @@ export function connect({selectAccount, read, acceptRemote, mergeStates, base}) 
       }
     }
   }
-  el('login').onclick = async () => {
+  el('googleAuthBtn').onclick = async () => {
     try { await signInWithPopup(auth,new GoogleAuthProvider()); }
     catch (error) { status('ورود انجام نشد · دوباره تلاش کنید'); console.warn(error.code); }
   };
-  el('logout').onclick = async () => {
+  el('signOutBtn').onclick = async () => {
     if (active) await flush(active);
     await signOut(auth);
   };
@@ -79,13 +79,15 @@ export function connect({selectAccount, read, acceptRemote, mergeStates, base}) 
     unsubscribe?.();
     active = null;
     selectAccount(user);
-    el('login').hidden = Boolean(user);
-    el('logout').hidden = !user;
-    el('cloudName').hidden = !user;
-    el('cloudName').textContent = user?.displayName || '';
-    el('cloudAvatar').hidden = !user?.photoURL;
-    if (user?.photoURL) el('cloudAvatar').src = user.photoURL;
-    else el('cloudAvatar').removeAttribute('src');
+    el('googleAuthBtn').hidden = Boolean(user);
+    el('userChip').classList.toggle('hidden', !user);
+    el('userChip').classList.toggle('flex', Boolean(user));
+    el('authStatus').textContent = '';
+    const avatar = el('userAvatar');
+    avatar.classList.toggle('hidden', !user?.photoURL);
+    avatar.alt = user?.displayName || '';
+    if (user?.photoURL) avatar.src = user.photoURL;
+    else avatar.removeAttribute('src');
     if (!user) {status(''); return;}
     const session = {uid:user.uid, ref:doc(db,'users',user.uid,'appData','state')};
     active = session;

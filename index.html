@@ -1,247 +1,285 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="light"><head>
-    
-
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="my En">
-  <meta name="theme-color" content="#f8fafc" id="themeColorMeta">
-  <title>my En</title>
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="my En" />
+  <meta name="theme-color" content="#f8fafc" id="themeColorMeta" />
+  <title>my En — اتاق زبان شخصی</title>
 
   <!-- فونت فارسی Vazirmatn و انگلیسی Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2.0.0">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/apple.png">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="./icons/favicon.svg?v=2.0.0">
+<link rel="apple-touch-icon" href="./icons/apple.png?v=2.0.0">
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/20">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-indigo-500/20">
 
-  <!-- هدر مینیمال و یکپارچه -->
-  <header class="sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80">
-    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
-      <!-- لوگو -->
-      <div class="flex items-center gap-2 min-w-0">
-        <img src="./icons/favicon.svg" alt="" width="32" height="32">
-        <div class="min-w-0">
-          <div class="font-en text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
-            my En
-          </div>
-          <!-- آمار فشرده زیر لوگو در موبایل و کنارش -->
-          <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
-            <span><span id="pillTotal">۱۲</span> کل</span>
-            <span class="opacity-40">•</span>
-            <span class="text-emerald-600 dark:text-emerald-400"><span id="pillMastered">۰</span> بلد</span>
-            <span class="opacity-40">•</span>
-            <span class="text-orange-500"><span id="pillStreak">۰</span> 🔥</span>
-          </div>
+  <!-- ==================== صحنه ۱: ورودی اتاق زبان (Home) ==================== -->
+  <div id="screenHome" class="min-h-screen flex flex-col">
+    <!-- نوار بالایی بسیار خلوت -->
+    <header class="w-full max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="./icons/favicon.svg?v=2.0.0" width="36" height="36" alt="">
+        <div>
+          <div class="font-en text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">my En</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">اتاق زبان شخصی <bdi>v2.0.0</bdi></div>
         </div>
       </div>
 
-      <!-- دکمه ذخیره یک‌کلیکی کل اپ + تنظیمات -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="account">
-<button id="login" type="button">ورود با گوگل</button>
-<img id="cloudAvatar" hidden alt=""><span id="cloudName" hidden></span>
-<span id="cloudStatus" role="status"></span><button id="logout" type="button" hidden>خروج</button>
-</div>
+      <div class="flex items-center gap-2">
+        <!-- دکمه همگام‌سازی / ورود با گوگل -->
+        <button id="googleAuthBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+          <span id="authBtnLabel">ورود با گوگل</span>
+        </button>
+        <div id="userChip" class="hidden items-center gap-2 px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
+          <img id="userAvatar" alt="" class="w-5 h-5 rounded-full object-cover hidden" />
+          <span id="syncIndicator" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400" role="status"></span>
+          <button id="signOutBtn" type="button" title="خروج" class="text-slate-400 hover:text-rose-500 text-[11px] pr-1 border-r border-slate-200 dark:border-slate-700">خروج</button>
+        </div>
 
-        <button id="openSettingsBtn" type="button" aria-label="تنظیمات" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition active:scale-95">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
+        <!-- دکمه تنظیمات -->
+        <button id="openSettingsBtn" type="button" aria-label="تنظیمات" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
+    <p id="authStatus" role="status" class="text-center text-xs"></p>
 
-  <!-- محتوای اصلی -->
-  <main class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-4 pb-24 md:pb-10">
-
-    <!-- تب‌های دسکتاپ (۳ تب اصلی) -->
-    <nav class="hidden md:flex items-center p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 mb-5">
-      <button type="button" data-tab="vocab" class="nav-tab-btn flex-1 py-2.5 rounded-xl text-sm font-bold transition">لغات</button>
-      <button type="button" data-tab="grammar" class="nav-tab-btn flex-1 py-2.5 rounded-xl text-sm font-bold transition">گرامر آیلتس ۷</button>
-      <button type="button" data-tab="test" class="nav-tab-btn flex-1 py-2.5 rounded-xl text-sm font-bold transition">آزمون آیلتس</button>
-    </nav>
-
-    <!-- ================= تب ۱: لغات (Vocab) ================= -->
-    <section id="viewVocab" class="space-y-4">
-
-      <!-- نوار ابزار فشرده -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <!-- انتخابگر دک و درس -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <select id="deckSelect" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500"></select>
-          <select id="lessonSelect" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-indigo-500"></select>
-          <button id="pullPackBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition shadow-xs">
-            +<span id="pullPackSizeLabel">۵</span> کلمه جدید
-          </button>
-        </div>
-
-        <!-- سوییچ فلش‌کارت / کلوز تستی + جستجو و بلدها -->
-        <div class="flex items-center gap-1.5">
-          <div class="inline-flex p-0.5 rounded-xl bg-slate-200/75 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
-            <button id="modeFlashBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">فلش‌کارت</button>
-            <button id="modeClozeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition">کلوز تستی</button>
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-3 pb-10 space-y-5">
+      <!-- کارت خلاصه آرام روزانه + هیت‌مپ ۲۸ روزه -->
+      <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/90 shadow-serene dark:shadow-serene-dark p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 py-3 px-2">
+            <div id="homeTodayMin" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">۰ دقیقه</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">مطالعه امروز</div>
           </div>
-          <button id="toggleSearchBtn" type="button" title="جستجوی سریع" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-indigo-600 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
-            </svg>
-          </button>
-          <button id="toggleMasteredBtn" type="button" title="لیست بلدها" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-            </svg>
-          </button>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 py-3 px-2">
+            <div class="text-xl sm:text-2xl font-extrabold text-orange-500"><span id="homeStreak">۰</span> 🔥</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">روز پیاپی</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/50 py-3 px-2">
+            <div id="homeTotalHours" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">۰ ساعت</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">حضور کل در اتاق</div>
+          </div>
         </div>
-      </div>
 
-      <!-- کشوی جستجوی سریع -->
-      <div id="quickSearchWrap" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 space-y-2.5 shadow-soft dark:shadow-soft-dark">
-        <div class="flex items-center gap-2">
-          <input id="quickSearchInput" type="text" placeholder="جستجو در کلمات انگلیسی، فارسی یا کالوکیشن..." class="flex-1 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3.5 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-          <button id="closeSearchBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 text-xs">✕</button>
+        <!-- هیت‌مپ ۲۸ روزه -->
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>ریتم ۲۸ روز اخیر</span>
+            <span id="heatmapLegend" class="flex items-center gap-1">
+              <span>کم</span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-800 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-200 dark:bg-emerald-900/70 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 dark:bg-emerald-600 inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 dark:bg-emerald-400 inline-block"></span>
+              <span>زیاد</span>
+            </span>
+          </div>
+          <div id="heatmapGrid" class="grid grid-cols-14 gap-1.5" style="grid-template-columns: repeat(14, minmax(0, 1fr));"></div>
         </div>
-        <div id="quickSearchResults" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
-      </div>
+      </section>
 
-      <!-- کشوی مدیریت بلدها -->
-      <div id="masteredDrawer" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/60 p-3.5 space-y-2.5 shadow-soft dark:shadow-soft-dark">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">کلمات بلدشده (<span id="masteredDrawerCount">۰</span>)</span>
-          <button id="closeMasteredBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 text-xs">✕</button>
+      <!-- لانچر تعهد کوچک (Micro-Commitment Launcher) -->
+      <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/90 shadow-serene dark:shadow-serene-dark p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">امروز چقدر وقت یا انرژی داری؟</h1>
+          <!-- انتخابگر دک جمع‌وجور -->
+          <div class="flex items-center gap-2">
+            <select id="homeDeckSelect" class="rounded-xl bg-slate-100 dark:bg-slate-800 border-0 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
         </div>
-        <div id="masteredDrawerList" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
-      </div>
 
-      <!-- حالت الف: فلش‌کارت سه‌بعدی -->
-      <div id="flashcardContainer" class="space-y-4">
-        <div class="perspective-1000">
+        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            آماده مرور: <strong id="homeDueCount" class="text-slate-800 dark:text-slate-200">۰</strong>
+          </span>
+          <span class="opacity-30">|</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            تازه‌وارد: <strong id="homeNewPoolCount" class="text-slate-800 dark:text-slate-200">۰</strong>
+          </span>
+          <span class="opacity-30">|</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            فعال/بلد: <strong id="homeActiveCount" class="text-slate-800 dark:text-slate-200">۰</strong>
+          </span>
+        </div>
+
+        <!-- دکمه‌های تک‌کلیکی بر اساس تعداد لغت -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-slate-400">بر اساس تعداد لغت</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-start-mode="words" data-start-val="5" class="launch-vocab-btn py-3.5 px-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm transition active:scale-[0.98]">
+              ۵ لغت
+            </button>
+            <button type="button" data-start-mode="words" data-start-val="10" class="launch-vocab-btn py-3.5 px-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 font-extrabold text-sm transition active:scale-[0.98]">
+              ۱۰ لغت
+            </button>
+          </div>
+        </div>
+
+        <!-- دکمه‌های تک‌کلیکی بر اساس زمان -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-slate-400">بر اساس زمان مطالعه</div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-start-mode="time" data-start-val="5" class="launch-vocab-btn py-3.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 font-extrabold text-sm transition active:scale-[0.98]">
+              ۵ دقیقه
+            </button>
+            <button type="button" data-start-mode="time" data-start-val="10" class="launch-vocab-btn py-3.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition active:scale-[0.98] shadow-sm shadow-indigo-500/20">
+              ۱۰ دقیقه
+            </button>
+            <button type="button" data-start-mode="time" data-start-val="15" class="launch-vocab-btn py-3.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 font-extrabold text-sm transition active:scale-[0.98]">
+              ۱۵ دقیقه
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- دو کارت ثانویه خلوت: گرامر و آزمون -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="openGrammarBtn" type="button" class="text-right rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/90 hover:border-indigo-300 dark:hover:border-indigo-800 shadow-serene dark:shadow-serene-dark p-4 sm:p-5 transition active:scale-[0.99] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white">گرامر آیلتس ۷+</div>
+            <div id="homeGrammarStat" class="text-xs text-slate-400 mt-1">۰ از ۱۰ ساختار مسلط</div>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          </div>
+        </button>
+
+        <button id="openTestBtn" type="button" class="text-right rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/90 hover:border-emerald-300 dark:hover:border-emerald-800 shadow-serene dark:shadow-serene-dark p-4 sm:p-5 transition active:scale-[0.99] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white">آزمون آیلتس</div>
+            <div id="homeTestStat" class="text-xs text-slate-400 mt-1">هنوز آزمونی ثبت نشده</div>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+          </div>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== صحنه ۲: اتاق تمرکز (Focus Room) ==================== -->
+  <div id="screenFocus" class="hidden min-h-screen flex flex-col">
+    <!-- نوار باریک و آرام بالای حالت تمرکز -->
+    <header class="sticky top-0 z-20 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/70">
+      <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+        <button id="exitFocusBtn" type="button" title="پایان و بازگشت" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition">
+          ✕
+        </button>
+
+        <!-- شمارنده زنده پیشرفت / تایمر -->
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+          <span id="focusProgressText">۰ / ۵ لغت</span>
+          <span id="focusTimerBadge" class="font-en text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300">00:00</span>
+        </div>
+
+        <!-- سوییچ فلش‌کارت / کلوز (فقط در حالت لغات) -->
+        <div id="vocabModeToggle" class="inline-flex p-0.5 rounded-xl bg-slate-200/75 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+          <button id="btnModeFlash" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">فلش‌کارت</button>
+          <button id="btnModeCloze" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">کلوز تستی</button>
+        </div>
+        <div id="focusSpacer" class="hidden w-9"></div>
+      </div>
+      <!-- نوار پیشرفت میلی‌متری -->
+      <div class="w-full h-1 bg-slate-200/70 dark:bg-slate-800">
+        <div id="focusProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-5 pb-8 safe-bottom flex flex-col justify-between">
+      <!-- === محتوای تمرکز: لغات === -->
+      <div id="focusVocabArea" class="hidden space-y-5 my-auto">
+        <!-- الف: فلش‌کارت سه‌بعدی -->
+        <div id="fcWrap" class="perspective-1000">
           <div id="flashcard" class="card-inner cursor-pointer select-none">
-
             <!-- روی کارت -->
-            <div class="card-face rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-6 sm:p-8 flex flex-col justify-between">
+            <div class="card-face rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-6 sm:p-8 flex flex-col justify-between">
               <div class="flex items-center justify-between text-xs">
-                <span id="fcDeckLesson" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">504 • L1</span>
-                <span id="fcQueueInfo" class="text-slate-400 font-medium">صف مرور: ۰</span>
+                <span id="fcLessonBadge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">504 • L1</span>
+                <span id="fcStateBadge" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">تازه‌وارد ۱/۳</span>
               </div>
 
               <div class="text-center my-10" dir="ltr">
                 <div class="flex items-center justify-center gap-3">
                   <h2 id="fcWord" class="font-en text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white"></h2>
-                  <button id="fcSpeakFront" type="button" aria-label="تلفظ کلمه" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
-                    </svg>
+                  <button id="fcSpeakFront" type="button" title="تلفظ (P)" class="p-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 transition active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" /></svg>
                   </button>
                 </div>
                 <div id="fcPos" class="font-en text-sm text-slate-400 mt-2"></div>
               </div>
 
-              <div class="text-center text-xs text-slate-400">
-                برای دیدن پاسخ روی کارت بزنید <span class="hidden sm:inline font-en">(Space)</span>
-              </div>
+              <div class="text-center text-xs text-slate-400">برای دیدن پاسخ روی کارت بزنید <span class="hidden sm:inline font-en">(Space)</span></div>
             </div>
 
             <!-- پشت کارت -->
-            <div class="card-face card-back rounded-3xl bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-900/70 shadow-soft dark:shadow-soft-dark p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div class="card-face card-back rounded-3xl bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-900/70 shadow-serene dark:shadow-serene-dark p-5 sm:p-7 flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div class="flex items-center gap-2 flex-wrap" dir="ltr">
                   <span id="fcWordBack" class="font-en text-xl font-extrabold text-slate-900 dark:text-white"></span>
                   <span id="fcPosBack" class="font-en text-xs text-slate-400"></span>
                 </div>
-                <button id="fcSpeakBack" type="button" title="تلفظ کلمه (P)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
-                  </svg>
+                <button id="fcSpeakBack" type="button" title="تلفظ (P)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" /></svg>
                 </button>
               </div>
 
               <div class="space-y-3.5">
                 <p id="fcPersian" class="text-lg font-bold text-indigo-700 dark:text-indigo-300"></p>
 
-                <!-- مثال + صوت -->
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-100 dark:border-slate-800 space-y-2">
                   <div class="flex items-start justify-between gap-2.5" dir="ltr">
                     <p id="fcExample" class="font-en text-sm text-slate-800 dark:text-slate-100 leading-relaxed text-left"></p>
-                    <button id="fcSpeakExample" type="button" title="تلفظ مثال (E)" class="shrink-0 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"></path>
-                      </svg>
+                    <button id="fcSpeakEx" type="button" title="تلفظ مثال (E)" class="shrink-0 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" /></svg>
                     </button>
                   </div>
                   <p id="fcExampleFa" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-200/70 dark:border-slate-700/70 pt-2"></p>
                 </div>
 
-                <!-- باکس غنی‌شده آیلتس ۷ -->
-                <div id="fcEnrichBox" class="hidden space-y-2.5 text-xs">
-                  <div id="fcPatternRow" class="hidden flex flex-wrap items-center gap-2">
+                <!-- باکس غنی‌شده آیلتس ۷+ -->
+                <div id="fcEnrich" class="hidden space-y-2.5 text-xs">
+                  <div id="fcPatRow" class="hidden flex flex-wrap items-center gap-2">
                     <span class="text-slate-400 font-semibold">ساختار:</span>
                     <span id="fcPattern" dir="ltr" class="font-en font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border border-amber-200/70 dark:border-amber-800/50"></span>
                   </div>
                   <div id="fcColRow" class="hidden space-y-1">
                     <div class="text-slate-400 font-semibold">کالوکیشن‌ها (برای تلفظ بزنید):</div>
-                    <div id="fcCollocations" class="flex flex-wrap gap-1.5"></div>
+                    <div id="fcCols" class="flex flex-wrap gap-1.5"></div>
                   </div>
                   <div id="fcSynRow" class="hidden space-y-1">
                     <div class="text-slate-400 font-semibold">مترادف و پارافریز:</div>
-                    <div id="fcSynonyms" class="flex flex-wrap gap-1.5" dir="ltr"></div>
+                    <div id="fcSyns" class="flex flex-wrap gap-1.5" dir="ltr"></div>
                   </div>
                   <div id="fcFamRow" class="hidden flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
                     <span class="text-slate-400 font-semibold">خانواده:</span>
-                    <span id="fcFamily" dir="ltr" class="font-en text-slate-600 dark:text-slate-300"></span>
+                    <span id="fcFam" dir="ltr" class="font-en text-slate-600 dark:text-slate-300"></span>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
-        <!-- دکمه‌های SRS -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <button id="srsAgainBtn" type="button" class="flex flex-col items-center p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 transition active:scale-95">
-            <span class="font-bold text-sm">بلد نیستم</span>
-            <span class="text-[11px] opacity-75 mt-0.5">تکرار + ۱ روز</span>
-          </button>
-          <button id="srsReviewBtn" type="button" class="flex flex-col items-center p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/60 text-amber-700 dark:text-amber-300 transition active:scale-95">
-            <span class="font-bold text-sm">نیاز به مرور</span>
-            <span id="srsNextLabel" class="text-[11px] opacity-75 mt-0.5">۱ روز بعد</span>
-          </button>
-          <button id="srsMasterBtn" type="button" class="flex flex-col items-center p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition active:scale-95">
-            <span class="font-bold text-sm">بلدم</span>
-            <span class="text-[11px] opacity-75 mt-0.5">تسلط کامل</span>
-          </button>
-        </div>
-
-        <div class="hidden sm:flex items-center justify-center gap-4 text-[11px] text-slate-400 pt-1">
-          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">Space</kbd> برگرداندن</span>
-          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">1</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">2</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">3</kbd> امتیاز</span>
-          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">P</kbd> کلمه</span>
-          <span><kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-en">E</kbd> مثال</span>
-        </div>
-      </div>
-
-      <!-- حالت ب: کلوز تستی (۴ گزینه‌ای) -->
-      <div id="clozeMcqContainer" class="hidden space-y-4">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-5 sm:p-7 space-y-5">
+        <!-- ب: کلوز تستی ۴ گزینه‌ای -->
+        <div id="clozeWrap" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-5 sm:p-7 space-y-5">
           <div class="flex items-center justify-between text-xs">
-            <span id="clDeckLesson" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">504 • L1</span>
-            <span id="clQueueInfo" class="text-slate-400 font-medium">صف مرور: ۰</span>
+            <span id="clLessonBadge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">504 • L1</span>
+            <span id="clStateBadge" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">فعال</span>
           </div>
 
           <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 p-4 sm:p-5 text-center" dir="ltr">
@@ -255,312 +293,272 @@
             </span>
           </div>
 
-          <!-- ۴ گزینه تصادفی -->
-          <div id="clOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" dir="ltr"></div>
+          <div id="clOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" dir="ltr"></div>
 
-          <!-- پنل بازخورد پس از انتخاب گزینه -->
-          <div id="clFeedbackPanel" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div id="clFeedbackTitle" class="text-sm font-extrabold"></div>
-              <button id="clSpeakBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path></svg>
-                <span>تلفظ</span>
-              </button>
+          <div id="clFeedback" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="clFeedbackTitle" class="text-sm font-extrabold"></span>
+              <button id="clSpeakBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-indigo-600 dark:text-indigo-400">🔊 تلفظ</button>
             </div>
-            <p id="clFullFa" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-            <div id="clCollocations" class="flex flex-wrap gap-1.5"></div>
-            <div class="grid grid-cols-3 gap-2 pt-1">
-              <button type="button" data-cl-rate="again" class="cl-rate-btn py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold border border-rose-200/70 dark:border-rose-900/60">بلد نیستم</button>
-              <button type="button" data-cl-rate="review" class="cl-rate-btn py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-200/70 dark:border-amber-900/60">نیاز به مرور</button>
-              <button type="button" data-cl-rate="mastered" class="cl-rate-btn py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold border border-emerald-200/70 dark:border-emerald-900/60">بلدم ✓</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- حالت خالی بودن صف مرور -->
-      <div id="vocabEmptyState" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-10 text-center shadow-soft dark:shadow-soft-dark space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-        </div>
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">صف مرور فعلی خالی است!</h3>
-        <p id="vocabEmptyDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-          همه کلمات فعال را مرور کردید. برای ادامه، دکمه «+۵ کلمه جدید» بالا را بزنید یا درس دیگری را انتخاب کنید.
-        </p>
-      </div>
-    </section>
-
-    <!-- ================= تب ۲: گرامر آیلتس ۷+ ================= -->
-    <section id="viewGrammar" class="hidden space-y-4">
-      <!-- نوار انتخاب سریع ۱۰ ساختار -->
-      <div id="grammarChips" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-
-      <!-- کارت شفاف گرامر -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-5 sm:p-7 space-y-5">
-        <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-          <div>
-            <span id="grUseTag" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold mb-1.5"></span>
-            <h2 id="grTitleFa" class="text-lg font-extrabold text-slate-900 dark:text-white"></h2>
-            <p id="grTitleEn" class="font-en text-xs font-semibold text-slate-400 mt-0.5" dir="ltr"></p>
-          </div>
-          <span id="grMasterBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"></span>
-        </div>
-
-        <!-- فرمول کوتاه -->
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 p-3.5">
-          <div class="text-[11px] font-bold text-slate-400 mb-1">فرمول ساده:</div>
-          <div id="grFormula" class="font-en text-sm font-bold text-indigo-700 dark:text-indigo-300" dir="ltr"></div>
-        </div>
-
-        <!-- مقایسه Band 6 در برابر Band 7+ -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-1.5" dir="ltr">
-            <div class="text-[11px] font-bold text-slate-500">⚪ Band 6 (معمولی)</div>
-            <p id="grBand6" class="font-en text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-          </div>
-          <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60 p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between" dir="ltr">
-              <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">✅ Band 7+ (حرفه‌ای آیلتس)</span>
-              <button id="grSpeakBand7" type="button" class="p-1.5 rounded-lg bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path></svg>
-              </button>
-            </div>
-            <p id="grBand7" class="font-en text-sm text-slate-900 dark:text-white leading-relaxed" dir="ltr"></p>
+            <p id="clExampleFa" class="text-xs text-slate-500 dark:text-slate-400"></p>
           </div>
         </div>
 
-        <!-- چرا نمره ۷+ می‌گیرد -->
-        <div class="rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-200/60 dark:border-indigo-900/50 p-3.5">
-          <div class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 mb-1">چرا این ساختار نمره ۷+ می‌گیرد؟</div>
-          <p id="grWhy" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-        </div>
-
-        <!-- اشتباه رایج vs فرم صحیح -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs" dir="ltr">
-          <div class="rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200/70 dark:border-rose-900/50 p-3 space-y-1">
-            <div class="font-bold text-rose-700 dark:text-rose-400">❌ اشتباه رایج</div>
-            <p id="grMistake" class="font-en text-slate-700 dark:text-slate-200"></p>
-          </div>
-          <div class="rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 p-3 space-y-1">
-            <div class="font-bold text-emerald-700 dark:text-emerald-400">✅ شکل صحیح</div>
-            <p id="grCorrect" class="font-en text-slate-700 dark:text-slate-200"></p>
-          </div>
-        </div>
-
-        <!-- تست سریع تعاملی گرامر -->
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-          <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">تست سریع (گزینه درست را انتخاب کنید):</div>
-          <p id="grCheckQuestion" class="font-en text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed" dir="ltr"></p>
-          <div id="grCheckOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2" dir="ltr"></div>
-          <div id="grCheckFeedback" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
-        </div>
-
-        <!-- دکمه‌های SRS گرامر -->
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button id="grPracticeBtn" type="button" class="py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold transition">
-            نیاز به تمرین
+        <!-- ۳ دکمه امتیازدهی به سبک Flashcards Deluxe با فاصله دقیق بعدی -->
+        <div id="ratingBar" class="grid grid-cols-3 gap-2.5 pt-1">
+          <button id="rateWrongBtn" type="button" class="flex flex-col items-center p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 transition active:scale-95">
+            <span class="font-extrabold text-sm">بلد نیستم</span>
+            <span id="lblWrongInt" class="text-[11px] opacity-80 mt-0.5">تکرار</span>
           </button>
-          <button id="grMasteredBtn" type="button" class="py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-bold transition">
-            مسلط شدم ✓
+          <button id="rateCorrectBtn" type="button" class="flex flex-col items-center p-3.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-900/60 text-indigo-700 dark:text-indigo-300 transition active:scale-95">
+            <span class="font-extrabold text-sm">درست / مرور</span>
+            <span id="lblCorrectInt" class="text-[11px] opacity-80 mt-0.5">مرحله ۲/۳</span>
+          </button>
+          <button id="rateStrongBtn" type="button" class="flex flex-col items-center p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition active:scale-95">
+            <span class="font-extrabold text-sm">کاملاً بلدم</span>
+            <span id="lblStrongInt" class="text-[11px] opacity-80 mt-0.5">۶۸ ساعت</span>
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- ================= تب ۳: آزمون آیلتس و تاریخچه نمرات ================= -->
-    <section id="viewTest" class="hidden space-y-5">
+      <!-- === محتوای تمرکز: گرامر آیلتس ۷+ === -->
+      <div id="focusGrammarArea" class="hidden space-y-4">
+        <div id="grammarChips" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-      <!-- صفحه شروع آزمون -->
-      <div id="testLauncher" class="space-y-5">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-5 sm:p-7 space-y-5">
-          <div>
-            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">آزمون استاندارد آیلتس آکادمیک</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">ترکیب سوالات کالوکیشن، پارافریز، خطایابی گرامری و سوالات پویا از دک‌های خودتان</p>
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-5 sm:p-7 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+            <div>
+              <span id="grUseTag" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold mb-1"></span>
+              <h2 id="grTitleFa" class="text-lg font-extrabold text-slate-900 dark:text-white"></h2>
+              <p id="grTitleEn" class="font-en text-xs text-slate-400 mt-0.5" dir="ltr"></p>
+            </div>
+            <span id="grMasterBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"></span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-[11px] font-bold text-slate-400 mb-1">فرمول ساده:</div>
+            <div id="grFormula" class="font-en text-sm font-bold text-indigo-700 dark:text-indigo-300" dir="ltr"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="space-y-1.5">
-              <label for="testTypeSelect" class="text-xs font-bold text-slate-500">موضوع آزمون:</label>
-              <select id="testTypeSelect" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="mixed">ترکیبی (لغت + گرامر)</option>
-                <option value="vocab">فقط لغت و کالوکیشن</option>
-                <option value="grammar">فقط گرامر آیلتس ۷+</option>
-              </select>
+            <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/40 p-3.5 space-y-1" dir="ltr">
+              <div class="text-[11px] font-bold text-slate-500">⚪ Band 6 (معمولی)</div>
+              <p id="grBand6" class="font-en text-sm text-slate-600 dark:text-slate-300"></p>
             </div>
-            <div class="space-y-1.5">
-              <label for="testCountSelect" class="text-xs font-bold text-slate-500">تعداد سوال:</label>
-              <select id="testCountSelect" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="5">۵ سوال (سریع)</option>
-                <option value="10" selected="">۱۰ سوال (استاندارد)</option>
-                <option value="15">۱۵ سوال (جامع)</option>
-              </select>
+            <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-900/50 p-3.5 space-y-1">
+              <div class="flex items-center justify-between" dir="ltr">
+                <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">✅ Band 7+ (حرفه‌ای)</span>
+                <button id="grSpeakBtn" type="button" class="text-xs px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-emerald-600">🔊</button>
+              </div>
+              <p id="grBand7" class="font-en text-sm text-slate-900 dark:text-white" dir="ltr"></p>
             </div>
           </div>
 
-          <button id="startTestBtn" type="button" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-extrabold transition shadow-md shadow-indigo-500/20">
-            شروع آزمون
-          </button>
-        </div>
-
-        <!-- تاریخچه نمرات -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">تاریخچه نمرات</h3>
-            <span id="historyCountBadge" class="text-xs text-slate-400">۰ آزمون</span>
+          <div class="rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 p-3.5 border border-indigo-200/60 dark:border-indigo-900/40">
+            <div class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 mb-1">چرا نمره ۷+ می‌گیرد؟</div>
+            <p id="grWhy" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
           </div>
-          <div id="scoreHistoryList" class="space-y-2"></div>
-        </div>
-      </div>
 
-      <!-- صفحه اجرای آزمون -->
-      <div id="testActive" class="hidden space-y-4">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-          <span id="quizProgressText">سوال ۱ از ۱۰</span>
-          <button id="quitTestBtn" type="button" class="text-rose-500 hover:underline">خروج از آزمون</button>
-        </div>
-        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-          <div id="quizProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 10%"></div>
-        </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs" dir="ltr">
+            <div class="rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 p-3 border border-rose-200/60 dark:border-rose-900/50">
+              <div class="font-bold text-rose-700 dark:text-rose-400 mb-1">❌ اشتباه رایج</div>
+              <p id="grMistake" class="font-en text-slate-700 dark:text-slate-200"></p>
+            </div>
+            <div class="rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 p-3 border border-emerald-200/60 dark:border-emerald-900/40">
+              <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">✅ شکل صحیح</div>
+              <p id="grCorrect" class="font-en text-slate-700 dark:text-slate-200"></p>
+            </div>
+          </div>
 
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-5 sm:p-7 space-y-5">
-          <span id="quizCategoryTag" class="inline-block px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-[11px] font-bold"></span>
-          <p id="quizQuestion" class="font-en text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed" dir="ltr"></p>
-          <div id="quizOptions" class="space-y-2.5" dir="ltr"></div>
+          <!-- تست سریع -->
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">تست سریع:</div>
+            <p id="grCheckQ" class="font-en text-sm font-semibold text-slate-800 dark:text-slate-100" dir="ltr"></p>
+            <div id="grCheckOpts" class="grid grid-cols-1 sm:grid-cols-3 gap-2" dir="ltr"></div>
+            <div id="grCheckFb" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
+          </div>
 
-          <div id="quizExplainBox" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-2">
-            <div id="quizExplainStatus" class="text-xs font-extrabold"></div>
-            <p id="quizExplainText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-            <button id="quizNextBtn" type="button" class="w-full mt-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
-              سوال بعدی
-            </button>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="grNextPracticeBtn" type="button" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition">ساختار بعدی</button>
+            <button id="grMarkMasterBtn" type="button" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">مسلط شدم ✓</button>
           </div>
         </div>
       </div>
 
-      <!-- صفحه نتیجه آزمون -->
-      <div id="testResult" class="hidden space-y-4">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft dark:shadow-soft-dark p-6 sm:p-8 text-center space-y-4">
-          <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">نتیجه آزمون در تاریخچه ثبت شد</div>
-          <div class="flex items-center justify-center gap-6">
+      <!-- === محتوای تمرکز: آزمون آیلتس === -->
+      <div id="focusTestArea" class="hidden space-y-4">
+        <!-- لانچر آزمون -->
+        <div id="testSetupView" class="space-y-4">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-5 sm:p-7 space-y-5">
             <div>
-              <div id="resScore" class="text-4xl font-extrabold text-slate-900 dark:text-white">۸/۱۰</div>
-              <div class="text-xs text-slate-400 mt-1">نمره</div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">آزمون آیلتس آکادمیک</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ترکیب سوالات استاندارد آیلتس و سوالات پویا از دک‌های شما</p>
             </div>
-            <div class="h-10 w-px bg-slate-200 dark:bg-slate-800"></div>
-            <div>
-              <div id="resBand" class="text-4xl font-extrabold font-en text-emerald-600 dark:text-emerald-400">7.5</div>
-              <div class="text-xs text-slate-400 mt-1">تخمین Band</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-500">موضوع:</label>
+                <select id="testTypeSel" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold outline-none">
+                  <option value="mixed">ترکیبی (لغت + گرامر)</option>
+                  <option value="vocab">فقط لغت و کالوکیشن</option>
+                  <option value="grammar">فقط گرامر آیلتس ۷+</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-500">تعداد سوال:</label>
+                <select id="testCountSel" class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-semibold outline-none">
+                  <option value="5">۵ سوال (سریع)</option>
+                  <option value="10" selected>۱۰ سوال (استاندارد)</option>
+                  <option value="15">۱۵ سوال (جامع)</option>
+                </select>
+              </div>
             </div>
+            <button id="startQuizBtn" type="button" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition shadow-sm">شروع آزمون</button>
           </div>
-          <p id="resPercent" class="text-sm font-semibold text-slate-600 dark:text-slate-300"></p>
-          <button id="backToLauncherBtn" type="button" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
-            بازگشت به آزمون‌ها
-          </button>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1 text-xs font-bold text-slate-500">
+              <span>تاریخچه نمرات</span>
+              <span id="testHistCount">۰ آزمون</span>
+            </div>
+            <div id="testHistList" class="space-y-2"></div>
+          </div>
         </div>
 
-        <div id="resReviewList" class="space-y-2.5"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- نوار ناوبری پایین موبایل (۳ تب) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 safe-bottom">
-    <div class="grid grid-cols-3 h-16">
-      <button type="button" data-tab="vocab" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-xs font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-        <span>لغات</span>
-      </button>
-      <button type="button" data-tab="grammar" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-xs font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        <span>گرامر</span>
-      </button>
-      <button type="button" data-tab="test" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-xs font-bold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-        <span>آزمون</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ================= مودال تنظیمات (⚙️) ================= -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-6">
-      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تنظیمات و مدیریت داده‌ها</h3>
-        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
-      </div>
-
-      <!-- ۲. ورود کلمات (.md) -->
-      <div class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-4">
-        <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">افزودن / غنی‌سازی کلمات (.md)</div>
-        <div class="flex gap-2">
-          <input id="mdDeckNameInput" type="text" placeholder="نام دک (پیش‌فرض: 504)" class="flex-1 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500">
-          <label for="mdFileInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">آپلود فایل‌های .md</label>
-          <input id="mdFileInput" type="file" accept=".md,.txt" multiple="" class="hidden">
+        <!-- اجرای آزمون -->
+        <div id="testRunView" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-5 sm:p-7 space-y-5">
+          <span id="qTag" class="inline-block px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-[11px] font-bold"></span>
+          <p id="qText" class="font-en text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed" dir="ltr"></p>
+          <div id="qOpts" class="space-y-2.5" dir="ltr"></div>
+          <div id="qExpBox" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-2">
+            <div id="qExpStatus" class="text-xs font-extrabold"></div>
+            <p id="qExpText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+            <button id="qNextBtn" type="button" class="w-full mt-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">سوال بعدی</button>
+          </div>
         </div>
-        <textarea id="mdPasteInput" rows="4" placeholder="یا متن فایل‌های .md را اینجا پیست کنید..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        <button id="mdPasteConfirmBtn" type="button" class="w-full py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition">
-          افزودن و ادغام از متن بالا
+
+        <!-- نتیجه آزمون -->
+        <div id="testDoneView" class="hidden space-y-4">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-6 text-center space-y-4">
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">نتیجه آزمون ثبت شد</div>
+            <div class="flex items-center justify-center gap-6">
+              <div>
+                <div id="resScore" class="text-4xl font-extrabold text-slate-900 dark:text-white">۸/۱۰</div>
+                <div class="text-xs text-slate-400 mt-1">نمره</div>
+              </div>
+              <div class="h-10 w-px bg-slate-200 dark:bg-slate-800"></div>
+              <div>
+                <div id="resBand" class="text-4xl font-extrabold font-en text-emerald-600 dark:text-emerald-400">7.5</div>
+                <div class="text-xs text-slate-400 mt-1">تخمین Band</div>
+              </div>
+            </div>
+            <button id="backTestSetupBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold">بازگشت به آزمون‌ها</button>
+          </div>
+          <div id="resMistakes" class="space-y-2"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== صحنه ۳: کارت پایان نشست (Session Complete) ==================== -->
+  <div id="screenComplete" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-serene dark:shadow-serene-dark p-6 sm:p-8 text-center space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">آفرین! نشست با موفقیت ثبت شد</h2>
+        <p id="sumSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div id="sumMinutes" class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">+۵ دقیقه</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">زمان ثبت‌شده</div>
+        </div>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div id="sumAccuracy" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">۱۰۰٪</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">دقت مرور</div>
+        </div>
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3">
+          <div id="sumGraduated" class="text-lg font-extrabold text-amber-600 dark:text-amber-400">۲</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">ارتقا به فعال</div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 rounded-2xl py-2.5 px-3">
+        مجموع مطالعه امروز شما: <strong id="sumTodayTotal" class="text-slate-900 dark:text-white">۰ دقیقه</strong>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button id="continueSessionBtn" type="button" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+          ادامه (+۵ دقیقه / +۵ لغت)
         </button>
-      </div>
-
-      <!-- ۳. بکاپ و بازیابی هوشمند JSON (ادغام بدون حذف) -->
-      <div class="space-y-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
-        <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">بکاپ و بازیابی هوشمند JSON (بدون حذف کلمات)</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="exportJsonBtn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">دانلود بکاپ JSON</button>
-          <label for="importJsonInput" class="cursor-pointer py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-center transition">بازیابی هوشمند JSON</label>
-          <input id="importJsonInput" type="file" accept=".json" class="hidden">
-        </div>
-      </div>
-
-      <!-- ۴. تنظیمات مطالعه -->
-      <div class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-4">
-        <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">تنظیمات مطالعه</div>
-        <div class="grid grid-cols-2 gap-3 text-xs">
-          <div class="space-y-1">
-            <span class="text-slate-500">لهجه تلفظ:</span>
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-en font-bold">
-              <button id="setAccentUS" type="button" class="py-1.5 rounded-lg transition">US</button>
-              <button id="setAccentGB" type="button" class="py-1.5 rounded-lg transition">UK</button>
-            </div>
-          </div>
-          <div class="space-y-1">
-            <span class="text-slate-500">سرعت تلفظ:</span>
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-en font-bold">
-              <button id="setRateSlow" type="button" class="py-1.5 rounded-lg transition">0.75x</button>
-              <button id="setRateNorm" type="button" class="py-1.5 rounded-lg transition">1x</button>
-            </div>
-          </div>
-          <div class="space-y-1">
-            <span class="text-slate-500">اندازه بسته کلمات:</span>
-            <select id="setPackSize" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2 font-bold outline-none">
-              <option value="3">۳ کلمه</option>
-              <option value="5">۵ کلمه</option>
-              <option value="10">۱۰ کلمه</option>
-            </select>
-          </div>
-          <div class="space-y-1">
-            <span class="text-slate-500">تم ظاهری:</span>
-            <button id="setThemeBtn" type="button" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-700 dark:text-slate-200 transition">
-              تغییر تم (روشن/تاریک)
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ۶. بازنشانی کامل (دو مرحله‌ای بدون confirm مرورگر) -->
-      <div class="border-t border-slate-100 dark:border-slate-800 pt-4 flex items-center justify-between gap-3">
-        <span class="text-[11px] text-slate-400">پاک کردن کامل حافظه محلی مرورگر:</span>
-        <button id="resetAllBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 text-xs font-bold transition">
-          بازنشانی کامل
+        <button id="returnHomeBtn" type="button" class="py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition">
+          بازگشت به اتاق
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[92%] max-w-md"></div>
+  <!-- ==================== مودال تنظیمات (⚙️) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تنظیمات اتاق زبان</h3>
+        <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
 
-  <script type="module" src="./js/app.js"></script>
+      <!-- ۱. افزودن دک / فایل .md -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">افزودن یا غنی‌سازی لغات (.md)</div>
+        <div class="flex gap-2">
+          <input id="mdDeckInput" type="text" placeholder="نام دک (پیش‌فرض: 504)" class="flex-1 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="mdFileInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">آپلود .md</label>
+          <input id="mdFileInput" type="file" accept=".md,.txt" multiple class="hidden" />
+        </div>
+        <textarea id="mdPasteArea" rows="3" placeholder="یا متن فایل .md را اینجا پیست کنید..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button id="mdPasteBtn" type="button" class="w-full py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold">افزودن از متن بالا</button>
+      </div>
+
+      <!-- ۲. بکاپ و بازیابی هوشمند JSON -->
+      <div class="space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+        <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">بکاپ و بازیابی هوشمند JSON (ادغام بدون حذف)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportJsonBtn" type="button" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold">دانلود بکاپ JSON</button>
+          <label for="importJsonInput" class="cursor-pointer py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-center">بازیابی و ادغام JSON</label>
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </div>
+      </div>
+
+      <!-- ۳. تنظیمات صوت و ظاهر -->
+      <div class="grid grid-cols-2 gap-3 text-xs border-t border-slate-100 dark:border-slate-800 pt-4">
+        <div class="space-y-1">
+          <span class="text-slate-400">لهجه تلفظ:</span>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-en font-bold">
+            <button id="setUS" type="button" class="py-1.5 rounded-lg transition">US</button>
+            <button id="setUK" type="button" class="py-1.5 rounded-lg transition">UK</button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <span class="text-slate-400">سرعت تلفظ:</span>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-en font-bold">
+            <button id="setSlow" type="button" class="py-1.5 rounded-lg transition">0.75x</button>
+            <button id="setNorm" type="button" class="py-1.5 rounded-lg transition">1x</button>
+          </div>
+        </div>
+        <div class="col-span-2">
+          <button id="toggleThemeBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-slate-700 dark:text-slate-200 transition">
+            تغییر تم (روشن / تاریک)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastWrap" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <script type="module" src="./js/app.js?v=2.0.0"></script>
 </body>
 </html>

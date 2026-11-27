@@ -2,46 +2,27 @@
   "modules": [
     {
       "id": "gr1",
-      "titleEn": "Complex Subordination (Although / Whereas)",
-      "titleFa": "جملات مرکب تضاد و مقایسه",
-      "useTag": "Task 2 & Speaking Part 3",
-      "formula": "Although + S + V, S + V  |  S + V, whereas + S + V",
-      "band6": "Remote work saves commuting time, but it can make employees feel isolated.",
-      "band7": "**Although** remote work saves commuting time, it can make employees feel isolated.",
-      "why": "استفاده از بند پیرو (Although / Whereas) به‌جای تکرار «but»، جمله را به Complex Sentence واقعی تبدیل می‌کند که شرط اصلی Band 7 است.",
-      "mistake": "Although remote work saves time, but it causes isolation.",
-      "correct": "Although remote work saves time, it can cause isolation.",
-      "checkQ": "________ urban centers offer diverse careers, rural towns provide cleaner air.",
+      "titleEn": "Negative Inversion",
+      "titleFa": "وارونه‌سازی منفی (Not only...)",
+      "useTag": "Task 2 (حداکثر ۱ بار در مقاله)",
+      "formula": "Not only + Aux (does/did/has) + S + V, but S + also + V",
+      "band6": "Public parks cool the city and they also lower residents' stress.",
+      "band7": "**Not only do** public parks cool the city, **but they also** lower residents' stress.",
+      "why": "آوردن فعل کمکی پیش از فاعل یکی از قوی‌ترین نشانه‌های Grammatical Range در نمره ۷ و ۸ است.",
+      "mistake": "Not only public parks cool the city, but they also lower stress.",
+      "correct": "Not only do public parks cool the city, but they also lower stress.",
+      "checkQ": "Not only ________ public transit cut emissions, but it also saves money.",
       "checkOpts": [
-        "Despite",
-        "Whereas",
-        "Because of"
-      ],
-      "checkAns": 1
-    },
-    {
-      "id": "gr2",
-      "titleEn": "Non-Defining Relative Clauses (, which)",
-      "titleFa": "ارجاع به کل جمله با which",
-      "useTag": "Writing Task 2",
-      "formula": "Main Clause + , which + Singular Verb ...",
-      "band6": "Cities have built more bike lanes. This has reduced rush-hour traffic.",
-      "band7": "Cities have built more bike lanes**, which has noticeably reduced** rush-hour traffic.",
-      "why": "ادغام دو جمله با «, which» هم انسجام متن (Cohesion) و هم تنوع گرامری را مستقیماً به سطح Band 7+ می‌رساند.",
-      "mistake": "Cities built more bike lanes, that reduced traffic.",
-      "correct": "Cities built more bike lanes, which reduced traffic.",
-      "checkQ": "Rents have soared sharply, ________ has forced young families to move.",
-      "checkOpts": [
-        "which",
-        "that",
-        "what"
+        "does",
+        "is",
+        "do"
       ],
       "checkAns": 0
     },
     {
-      "id": "gr3",
+      "id": "gr2",
       "titleEn": "Participle Clauses",
-      "titleFa": "فشرده‌سازی جمله با وجه وصفی",
+      "titleFa": "عبارات وصفی (Participle Clauses)",
       "useTag": "Writing Task 1 & 2",
       "formula": "Faced with / Driven by + Noun, S + V  |  Having + p.p., S + V",
       "band6": "Because startups face high rents, they often choose remote teams.",
@@ -58,28 +39,9 @@
       "checkAns": 1
     },
     {
-      "id": "gr4",
-      "titleEn": "Negative Inversion (Not only...)",
-      "titleFa": "وارونه‌سازی منفی برای تأکید",
-      "useTag": "Task 2 (حداکثر ۱ بار در مقاله)",
-      "formula": "Not only + Aux (does/did/has) + S + V, but S + also + V",
-      "band6": "Public parks cool the city and they also lower residents' stress.",
-      "band7": "**Not only do** public parks cool the city, **but they also** lower residents' stress.",
-      "why": "آوردن فعل کمکی پیش از فاعل یکی از قوی‌ترین نشانه‌های تسلط بر Grammatical Range در نمره ۷ و ۸ است.",
-      "mistake": "Not only public parks cool the city, but they also lower stress.",
-      "correct": "Not only do public parks cool the city, but they also lower stress.",
-      "checkQ": "Not only ________ public transit cut emissions, but it also saves money.",
-      "checkOpts": [
-        "does",
-        "is",
-        "do"
-      ],
-      "checkAns": 0
-    },
-    {
-      "id": "gr5",
-      "titleEn": "Cleft Sentences (What ... is)",
-      "titleFa": "جملات تأکیدی برای برجسته‌سازی",
+      "id": "gr3",
+      "titleEn": "Cleft Sentences",
+      "titleFa": "جملات تأکیدی (What ... is)",
       "useTag": "Speaking Part 3 & Task 2",
       "formula": "What + S + V + is/was + Focus",
       "band6": "Governments really need to fund affordable childcare.",
@@ -96,14 +58,33 @@
       "checkAns": 1
     },
     {
-      "id": "gr6",
-      "titleEn": "Academic Hedging & Modals",
-      "titleFa": "بیان محتاطانه و علمی (Hedging)",
+      "id": "gr4",
+      "titleEn": "Non-Defining Relative Clauses",
+      "titleFa": "ارجاع به کل جمله با which",
+      "useTag": "Writing Task 2",
+      "formula": "Main Clause + , which + Singular Verb ...",
+      "band6": "Cities have built more bike lanes. This has reduced rush-hour traffic.",
+      "band7": "Cities have built more bike lanes**, which has noticeably reduced** rush-hour traffic.",
+      "why": "ادغام دو جمله با «, which» هم انسجام متن (Cohesion) و هم تنوع گرامری را به Band 7+ می‌رساند.",
+      "mistake": "Cities built more bike lanes, that reduced traffic.",
+      "correct": "Cities built more bike lanes, which reduced traffic.",
+      "checkQ": "Rents have soared sharply, ________ has forced young families to move.",
+      "checkOpts": [
+        "which",
+        "that",
+        "what"
+      ],
+      "checkAns": 0
+    },
+    {
+      "id": "gr5",
+      "titleEn": "Academic Hedging",
+      "titleFa": "بیان محتاطانه علمی (Hedging)",
       "useTag": "Writing Task 2",
       "formula": "S + may well / tend to / is likely to + V",
       "band6": "Social media always destroys teenagers' concentration.",
       "band7": "Excessive social media use **is likely to** impair teenagers' concentration.",
-      "why": "در آیلتس آکادمیک پرهیز از مطلق‌گویی (always/never) و استفاده از Hedging نشانه بلوغ نگارش Band 7+ است.",
+      "why": "در آیلتس آکادمیک پرهیز از مطلق‌گویی (always/never) نشانه پختگی استدلال در Band 7+ است.",
       "mistake": "This policy is likely that it will reduce traffic.",
       "correct": "This policy is likely to reduce peak-hour traffic.",
       "checkQ": "Without strict rules, urban rents are ________ to keep rising.",
@@ -115,28 +96,28 @@
       "checkAns": 0
     },
     {
-      "id": "gr7",
-      "titleEn": "Impersonal Passive Reporting",
-      "titleFa": "مجهول غیرشخصی برای بیان دیدگاه‌ها",
-      "useTag": "Task 2 Intro & Body",
-      "formula": "It is widely argued / acknowledged that + Clause",
-      "band6": "Many people think that early education is very important.",
-      "band7": "**It is widely acknowledged that** early childhood education shapes lifelong learning.",
-      "why": "بهترین جایگزین رسمی و بی‌طرف برای عبارت تکراری 'Many people think' در مقالات آکادمیک است.",
-      "mistake": "It is widely argue that technology isolates people.",
-      "correct": "It is widely argued that excessive technology use isolates people.",
-      "checkQ": "It is widely ________ that preventive care lowers hospital expenses.",
+      "id": "gr6",
+      "titleEn": "Concession (Although / Despite)",
+      "titleFa": "بیان تضاد (Although / Despite)",
+      "useTag": "Task 2 & Speaking",
+      "formula": "Although + S + V, S + V  |  Despite + Noun/V-ing, S + V",
+      "band6": "The tuition is very high, yet many international students apply.",
+      "band7": "**Despite** the steep tuition fees, international student applications continue to rise.",
+      "why": "تنوع بین Although (با جمله) و Despite (با گروه اسمی) از تکرار ساختاری جلوگیری می‌کند.",
+      "mistake": "Despite of the high cost, applications increased.",
+      "correct": "Despite the high cost, applications increased.",
+      "checkQ": "________ facing initial funding cuts, the team finished the study.",
       "checkOpts": [
-        "acknowledge",
-        "acknowledging",
-        "acknowledged"
+        "Although",
+        "Despite",
+        "Despite of"
       ],
-      "checkAns": 2
+      "checkAns": 1
     },
     {
-      "id": "gr8",
-      "titleEn": "Second & Mixed Conditionals",
-      "titleFa": "شرطی نوع ۲ و ترکیبی برای فرضیات",
+      "id": "gr7",
+      "titleEn": "Second Conditionals",
+      "titleFa": "شرطی نوع ۲ برای فرضیات",
       "useTag": "Task 2 & Speaking Part 3",
       "formula": "If + Past Simple, S + would/could + V",
       "band6": "If cities invest in rail, traffic will probably go down.",
@@ -153,9 +134,28 @@
       "checkAns": 1
     },
     {
+      "id": "gr8",
+      "titleEn": "Impersonal Passive Reporting",
+      "titleFa": "مجهول غیرشخصی گزارش‌دهی",
+      "useTag": "Task 2 Intro & Body",
+      "formula": "It is widely argued / acknowledged that + Clause",
+      "band6": "Many people think that early education is very important.",
+      "band7": "**It is widely acknowledged that** early childhood education shapes lifelong learning.",
+      "why": "بهترین جایگزین رسمی و بی‌طرف برای عبارت تکراری 'Many people think' در مقالات آکادمیک است.",
+      "mistake": "It is widely argue that technology isolates people.",
+      "correct": "It is widely argued that excessive technology use isolates people.",
+      "checkQ": "It is widely ________ that preventive care lowers hospital expenses.",
+      "checkOpts": [
+        "acknowledge",
+        "acknowledging",
+        "acknowledged"
+      ],
+      "checkAns": 2
+    },
+    {
       "id": "gr9",
       "titleEn": "Academic Nominalization",
-      "titleFa": "اسمی‌سازی برای لحن رسمی",
+      "titleFa": "اسمی‌سازی آکادمیک",
       "useTag": "Writing Task 1 & 2",
       "formula": "Verb/Adj Clause -> Compact Noun Phrase",
       "band6": "Because cities grow fast, housing becomes very expensive.",
@@ -173,20 +173,20 @@
     },
     {
       "id": "gr10",
-      "titleEn": "Concession (Despite / In spite of)",
-      "titleFa": "بیان تضاد با حرف اضافه (Despite)",
+      "titleEn": "Parallelism",
+      "titleFa": "ساختار موازی (Parallelism)",
       "useTag": "Writing Task 2",
-      "formula": "Despite / In spite of + Noun / V-ing / the fact that + Clause",
-      "band6": "The tuition is very high, yet many international students apply.",
-      "band7": "**Despite** the steep tuition fees, international student applications continue to rise.",
-      "why": "تنوع بین Although (با جمله) و Despite (با گروه اسمی) از تکرار ساختاری جلوگیری کرده و نمره دقت را حفظ می‌کند.",
-      "mistake": "Despite of the high cost, applications increased.",
-      "correct": "Despite the high cost, applications increased.",
-      "checkQ": "________ facing initial funding cuts, the team finished the study.",
+      "formula": "both A and B  |  not only [form X] but also [form X]",
+      "band6": "Cycling improves fitness, saves money, and it is good for lowering pollution.",
+      "band7": "Cycling **improves** fitness, **saves** money, and **reduces** urban pollution.",
+      "why": "هم‌وزن بودن اجزای جمله خوانایی و روانی متن (Coherence) را به‌شکل محسوسی به Band 7+ می‌رساند.",
+      "mistake": "The policy aims to cut waste, saving energy, and protection of rivers.",
+      "correct": "The policy aims to cut waste, save energy, and protect rivers.",
+      "checkQ": "The program helps students develop critical thinking, build confidence, and ________ clearly.",
       "checkOpts": [
-        "Although",
-        "Despite",
-        "Despite of"
+        "communicating",
+        "communicate",
+        "communication"
       ],
       "checkAns": 1
     }
@@ -194,7 +194,7 @@
   "questions": [
     {
       "type": "vocab",
-      "tag": "Academic Collocation",
+      "tag": "Collocation",
       "q": "Many rural families continue to suffer from severe financial ________ during periods of inflation.",
       "options": [
         "hardship",
@@ -220,7 +220,7 @@
     },
     {
       "type": "vocab",
-      "tag": "Paraphrasing",
+      "tag": "Paraphrase",
       "q": "Which word best paraphrases 'give up completely' in: 'The university had to ___ the project'?",
       "options": [
         "qualify",
@@ -233,7 +233,7 @@
     },
     {
       "type": "vocab",
-      "tag": "Academic Collocation",
+      "tag": "Collocation",
       "q": "Several senior management positions have ________ vacant for more than six months.",
       "options": [
         "lain",
@@ -272,7 +272,7 @@
     },
     {
       "type": "vocab",
-      "tag": "Academic Collocation",
+      "tag": "Collocation",
       "q": "Researchers collected extensive ________ data on urban air quality over five years.",
       "options": [
         "empirical",
@@ -281,7 +281,7 @@
         "vacant"
       ],
       "ans": 0,
-      "exp": "«empirical data» (داده‌های تجربی و میدانی) از کالوکیشن‌های پرتکرار آیلتس است."
+      "exp": "«empirical data» (داده‌های تجربی) از کالوکیشن‌های پرتکرار آیلتس است."
     },
     {
       "type": "vocab",
@@ -297,60 +297,8 @@
       "exp": "صفت unaccustomed همیشه با حرف اضافه to می‌آید."
     },
     {
-      "type": "vocab",
-      "tag": "Paraphrasing",
-      "q": "Choose the closest synonym for 'scarce' in 'clean water is becoming a scarce resource'.",
-      "options": [
-        "abundant",
-        "limited",
-        "visible",
-        "massive"
-      ],
-      "ans": 1,
-      "exp": "کلمه scarce به معنای کمیاب و محدود (limited) است."
-    },
-    {
-      "type": "vocab",
-      "tag": "Academic Collocation",
-      "q": "Rapid deforestation puts numerous endangered wildlife species in grave ________.",
-      "options": [
-        "peril",
-        "tact",
-        "oath",
-        "bachelor"
-      ],
-      "ans": 0,
-      "exp": "عبارت «in grave peril» یعنی در مهلکه و خطر بسیار جدی."
-    },
-    {
       "type": "grammar",
-      "tag": "Contrast Clauses",
-      "q": "________ renewable energy requires high initial funding, it reduces long-term operating costs.",
-      "options": [
-        "Despite",
-        "Although",
-        "Because of",
-        "However"
-      ],
-      "ans": 1,
-      "exp": "چون بعد از جای‌خالی جمله کامل آمده، حرف ربط Although صحیح است."
-    },
-    {
-      "type": "grammar",
-      "tag": "Relative Clauses",
-      "q": "Many cities have expanded cycling lanes, ________ has noticeably reduced congestion.",
-      "options": [
-        "that",
-        "what",
-        "which",
-        "where"
-      ],
-      "ans": 2,
-      "exp": "برای ارجاع به کل جمله قبلی پس از کاما، فقط which صحیح است."
-    },
-    {
-      "type": "grammar",
-      "tag": "Negative Inversion",
+      "tag": "Inversion",
       "q": "Not only ________ urban greenery cool city streets, but it also lowers stress levels.",
       "options": [
         "does",
@@ -363,7 +311,20 @@
     },
     {
       "type": "grammar",
-      "tag": "Participle Clauses",
+      "tag": "Relative Clause",
+      "q": "Many cities have expanded cycling lanes, ________ has noticeably reduced congestion.",
+      "options": [
+        "that",
+        "what",
+        "which",
+        "where"
+      ],
+      "ans": 2,
+      "exp": "برای ارجاع به کل جمله قبلی پس از کاما، فقط which صحیح است."
+    },
+    {
+      "type": "grammar",
+      "tag": "Participle Clause",
       "q": "________ with severe water shortages, local authorities introduced strict irrigation quotas.",
       "options": [
         "Facing",
@@ -376,7 +337,7 @@
     },
     {
       "type": "grammar",
-      "tag": "Error Spotting",
+      "tag": "Concession",
       "q": "Which sentence is grammatically CORRECT for IELTS Band 7+?",
       "options": [
         "Although it rained heavily, but we enjoyed the tour.",
@@ -389,7 +350,7 @@
     },
     {
       "type": "grammar",
-      "tag": "Impersonal Passive",
+      "tag": "Passive Reporting",
       "q": "It is widely ________ that early childhood nutrition shapes lifelong cognitive development.",
       "options": [
         "acknowledge",
@@ -402,7 +363,7 @@
     },
     {
       "type": "grammar",
-      "tag": "Second Conditional",
+      "tag": "Conditional",
       "q": "If governments ________ more in public rail, urban air pollution would decline sharply.",
       "options": [
         "invest",
@@ -412,19 +373,6 @@
       ],
       "ans": 1,
       "exp": "در شرطی نوع دوم، بخش If گذشته ساده (invested) می‌گیرد."
-    },
-    {
-      "type": "grammar",
-      "tag": "Cleft Sentences",
-      "q": "________ truly distinguishes top universities is the quality of their research mentorship.",
-      "options": [
-        "That",
-        "Which",
-        "What",
-        "It"
-      ],
-      "ans": 2,
-      "exp": "ساختار Wh-Cleft با What شروع می‌شود."
     },
     {
       "type": "grammar",
@@ -441,16 +389,16 @@
     },
     {
       "type": "grammar",
-      "tag": "Academic Hedging",
-      "q": "Without stricter housing policies, urban rents are ________ to continue rising.",
+      "tag": "Parallelism",
+      "q": "Effective leaders listen actively, delegate wisely, and ________ clear expectations.",
       "options": [
-        "likely",
-        "probably",
-        "definitely",
-        "may"
+        "setting",
+        "set",
+        "to set",
+        "sets"
       ],
-      "ans": 0,
-      "exp": "ساختار استاندارد Hedging عبارت «be + likely + to + V» است."
+      "ans": 1,
+      "exp": "برای حفظ ساختار موازی با listen و delegate، شکل ساده فعل (set) صحیح است."
     }
   ]
 }
