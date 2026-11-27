@@ -881,7 +881,7 @@ if (!cacheKey.startsWith('myEn.user.')) cacheKey = STORAGE_KEY;
 state = loadCache(cacheKey === STORAGE_KEY ? [...LEGACY_KEYS, cacheKey] : [cacheKey]);
 applyTheme();
 renderHome();
-import('./sync.js?v=2.1.1').then(({connect}) => {
+import('./sync.js?v=2.1.2').then(({connect}) => {
   sync = connect({selectAccount, read: () => state, acceptRemote, mergeStates, base: DEFAULT_WORDS});
 }).catch(() => {
   document.getElementById('authStatus').textContent = 'همگام‌سازی ابری در دسترس نیست.';

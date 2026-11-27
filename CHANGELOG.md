@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.2 · 2026-11-27
+
+- Fixed the activity calendar grid that pushed study controls far below the fold.
+
 ## 2.1.1 · 2026-11-27
 
 - Reset the document scroll when navigating between rooms and improved access to the bottom controls on small screens.

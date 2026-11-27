@@ -1,6 +1,6 @@
-const cacheName = 'my-en-shell-v2.1.1';
-const assets = ['./', './index.html', './styles.css?v=2.1.1', './manifest.json', './js/app.js?v=2.1.1',
-  './js/sync.js?v=2.1.1', './js/firebase-config.js', './data/words.json', './data/grammar.json',
+const cacheName = 'my-en-shell-v2.1.2';
+const assets = ['./', './index.html', './styles.css?v=2.1.2', './manifest.json', './js/app.js?v=2.1.2',
+  './js/sync.js?v=2.1.2', './js/firebase-config.js', './data/words.json', './data/grammar.json',
   './icons/favicon.svg','./icons/favicon.svg?v=2.0.0','./icons/apple.png?v=2.0.0','./icons/apple.png','./icons/192.png','./icons/512.png'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
